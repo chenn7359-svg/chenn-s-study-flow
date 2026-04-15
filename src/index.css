@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050505;
+  --color-surface: #0a0a0a;
+  --color-cyan-accent: #00f2ff;
+  --color-magenta-accent: #ff00ff;
+  --color-yellow-accent: #ffff00;
+  --color-green-accent: #00ff66;
+  --color-text-main: #e0e0e0;
+  --color-text-dim: #666666;
+  --color-border-main: #1a1a1a;
+  
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Georgia', serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-main font-sans;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-bg;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-main rounded-full;
+  }
+}
+
+.line-accent {
+  height: 1px;
+  flex: 1;
+  margin-left: 10px;
+}
+
+.cyan-line { background: var(--color-cyan-accent); box-shadow: 0 0 8px var(--color-cyan-accent); }
+.magenta-line { background: var(--color-magenta-accent); box-shadow: 0 0 8px var(--color-magenta-accent); }
+.yellow-line { background: var(--color-yellow-accent); box-shadow: 0 0 8px var(--color-yellow-accent); }
+.green-line { background: var(--color-green-accent); box-shadow: 0 0 8px var(--color-green-accent); }
+
+.journal-entry-container {
+  @apply relative pl-5 py-2;
+}
+
+.journal-entry-container::before {
+  content: '';
+  @apply absolute left-0 top-0 w-[2px] h-10 bg-yellow-accent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-border-main;
+}
